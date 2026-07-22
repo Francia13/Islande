@@ -1,0 +1,165 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/Background3D.tscn" id="1"]
+[ext_resource type="Script" path="res://scripts/options_menu.gd" id="2"]
+
+[sub_resource type="ViewportTexture" id="1"]
+viewport_path = NodePath("BackgroundViewport")
+
+[node name="OptionsMenu" type="Control"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("2")
+
+[node name="BackgroundViewport" type="SubViewport" parent="."]
+size = Vector2i(1280, 720)
+transparent_bg = false
+disable_3d = false
+disable_2d = true
+render_target_clear_mode = 1
+
+[node name="Background3D" parent="BackgroundViewport" instance=ExtResource("1")]
+
+[node name="Background3DTexture" type="TextureRect" parent="."]
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+texture = SubResource("1")
+stretch_mode = 3
+expand_mode = 1
+
+[node name="TabContainer" type="TabContainer" parent="."]
+anchor_right = 1.0
+offset_bottom = 32.0
+
+[node name="Video" type="Control" parent="TabContainer"]
+
+[node name="CenterContainer" type="CenterContainer" parent="TabContainer/Video"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="VBox" type="VBoxContainer" parent="TabContainer/Video/CenterContainer"]
+theme_override_constants/separation = 12
+
+[node name="FullscreenHBox" type="HBoxContainer" parent="TabContainer/Video/CenterContainer/VBox"]
+theme_override_constants/separation = 24
+
+[node name="FullscreenLabel" type="Label" parent="TabContainer/Video/CenterContainer/VBox/FullscreenHBox"]
+text = "Fullscreen"
+
+[node name="FullscreenCheck" type="CheckBox" parent="TabContainer/Video/CenterContainer/VBox/FullscreenHBox"]
+
+[node name="BorderlessHBox" type="HBoxContainer" parent="TabContainer/Video/CenterContainer/VBox"]
+theme_override_constants/separation = 24
+
+[node name="BorderlessLabel" type="Label" parent="TabContainer/Video/CenterContainer/VBox/BorderlessHBox"]
+text = "Borderless"
+
+[node name="BorderlessCheck" type="CheckBox" parent="TabContainer/Video/CenterContainer/VBox/BorderlessHBox"]
+
+[node name="VsyncHBox" type="HBoxContainer" parent="TabContainer/Video/CenterContainer/VBox"]
+theme_override_constants/separation = 24
+
+[node name="VsyncLabel" type="Label" parent="TabContainer/Video/CenterContainer/VBox/VsyncHBox"]
+text = "Vsync"
+
+[node name="VsyncOption" type="OptionButton" parent="TabContainer/Video/CenterContainer/VBox/VsyncHBox"]
+
+[node name="Audio" type="Control" parent="TabContainer"]
+
+[node name="CenterContainer" type="CenterContainer" parent="TabContainer/Audio"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="VBox" type="VBoxContainer" parent="TabContainer/Audio/CenterContainer"]
+theme_override_constants/separation = 18
+
+[node name="MasterHBox" type="HBoxContainer" parent="TabContainer/Audio/CenterContainer/VBox"]
+theme_override_constants/separation = 32
+
+[node name="MasterLabel" type="Label" parent="TabContainer/Audio/CenterContainer/VBox/MasterHBox"]
+text = "Master"
+
+[node name="MasterSlider" type="HSlider" parent="TabContainer/Audio/CenterContainer/VBox/MasterHBox"]
+size_flags_horizontal = 3
+min_value = 0.0
+max_value = 1.0
+value = 0.8
+
+[node name="MusicHBox" type="HBoxContainer" parent="TabContainer/Audio/CenterContainer/VBox"]
+theme_override_constants/separation = 32
+
+[node name="MusicLabel" type="Label" parent="TabContainer/Audio/CenterContainer/VBox/MusicHBox"]
+text = "Music"
+
+[node name="MusicSlider" type="HSlider" parent="TabContainer/Audio/CenterContainer/VBox/MusicHBox"]
+size_flags_horizontal = 3
+min_value = 0.0
+max_value = 1.0
+value = 0.7
+
+[node name="SfxHBox" type="HBoxContainer" parent="TabContainer/Audio/CenterContainer/VBox"]
+theme_override_constants/separation = 32
+
+[node name="SfxLabel" type="Label" parent="TabContainer/Audio/CenterContainer/VBox/SfxHBox"]
+text = "Sound Effects"
+
+[node name="SfxSlider" type="HSlider" parent="TabContainer/Audio/CenterContainer/VBox/SfxHBox"]
+size_flags_horizontal = 3
+min_value = 0.0
+max_value = 1.0
+value = 0.7
+
+[node name="Controls" type="Control" parent="TabContainer"]
+
+[node name="CenterContainer" type="CenterContainer" parent="TabContainer/Controls"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="HBox" type="HBoxContainer" parent="TabContainer/Controls/CenterContainer"]
+theme_override_constants/separation = 40
+
+[node name="LabelsVBox" type="VBoxContainer" parent="TabContainer/Controls/CenterContainer/HBox"]
+theme_override_constants/separation = 8
+
+[node name="UpLabel" type="Label" parent="TabContainer/Controls/CenterContainer/HBox/LabelsVBox"]
+text = "Up"
+
+[node name="DownLabel" type="Label" parent="TabContainer/Controls/CenterContainer/HBox/LabelsVBox"]
+text = "Down"
+
+[node name="LeftLabel" type="Label" parent="TabContainer/Controls/CenterContainer/HBox/LabelsVBox"]
+text = "Left"
+
+[node name="RightLabel" type="Label" parent="TabContainer/Controls/CenterContainer/HBox/LabelsVBox"]
+text = "Right"
+
+[node name="KeysVBox" type="VBoxContainer" parent="TabContainer/Controls/CenterContainer/HBox"]
+theme_override_constants/separation = 8
+
+[node name="UpButton" type="Button" parent="TabContainer/Controls/CenterContainer/HBox/KeysVBox"]
+text = "W"
+custom_minimum_size = Vector2(80, 28)
+
+[node name="DownButton" type="Button" parent="TabContainer/Controls/CenterContainer/HBox/KeysVBox"]
+text = "S"
+custom_minimum_size = Vector2(80, 28)
+
+[node name="LeftButton" type="Button" parent="TabContainer/Controls/CenterContainer/HBox/KeysVBox"]
+text = "A"
+custom_minimum_size = Vector2(80, 28)
+
+[node name="RightButton" type="Button" parent="TabContainer/Controls/CenterContainer/HBox/KeysVBox"]
+text = "D"
+custom_minimum_size = Vector2(80, 28)
+
+[node name="BackButton" type="Button" parent="."]
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -120.0
+offset_top = -60.0
+offset_right = -40.0
+offset_bottom = -20.0
+text = "Back"

@@ -1,0 +1,294 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/hud.gd" id="1"]
+[ext_resource type="PackedScene" path="res://assets/kenney_survival-kit/Models/GLB format/rock-a.glb" id="2"]
+[ext_resource type="PackedScene" path="res://assets/kenney_food-kit/Models/GLB format/apple.glb" id="3"]
+
+[node name="HUD" type="CanvasLayer"]
+script = ExtResource("1")
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 260.0
+offset_bottom = 220.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer"]
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 0.0
+offset_bottom = 0.0
+separation = 4.0
+
+[node name="HealthLabel" type="Label" parent="MarginContainer/VBoxContainer"]
+text = "Vie : 100 / 100"
+horizontal_alignment = 0
+
+[node name="HealthBar" type="ProgressBar" parent="MarginContainer/VBoxContainer"]
+min_value = 0.0
+max_value = 100.0
+step = 1.0
+page = 0.0
+value = 100.0
+
+[node name="StaminaLabel" type="Label" parent="MarginContainer/VBoxContainer"]
+text = "Endurance : 100 / 100"
+horizontal_alignment = 0
+
+[node name="StaminaBar" type="ProgressBar" parent="MarginContainer/VBoxContainer"]
+min_value = 0.0
+max_value = 100.0
+step = 1.0
+page = 0.0
+value = 100.0
+
+[node name="LoadLabel" type="Label" parent="MarginContainer/VBoxContainer"]
+text = "Charge : 0 / 50"
+horizontal_alignment = 0
+
+[node name="LoadBar" type="ProgressBar" parent="MarginContainer/VBoxContainer"]
+min_value = 0.0
+max_value = 50.0
+step = 1.0
+page = 0.0
+value = 0.0
+
+[node name="FoodLabel" type="Label" parent="MarginContainer/VBoxContainer"]
+text = "Nourriture : 100 / 100"
+horizontal_alignment = 0
+
+[node name="FoodBar" type="ProgressBar" parent="MarginContainer/VBoxContainer"]
+min_value = 0.0
+max_value = 100.0
+step = 1.0
+page = 0.0
+value = 100.0
+
+[node name="Crosshair" type="Label" parent="."]
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -10.0
+offset_top = -10.0
+offset_right = 10.0
+offset_bottom = 10.0
+text = "+"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SelectedItemPreview" type="SubViewportContainer" parent="."]
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -60.0
+offset_top = -140.0
+offset_right = 60.0
+offset_bottom = -80.0
+
+[node name="SelectedViewport" type="SubViewport" parent="SelectedItemPreview"]
+size = Vector2i(96, 64)
+transparent_bg = true
+
+[node name="SelectedCamera" type="Camera3D" parent="SelectedViewport"]
+transform = Transform3D(1, 0, 0, 0, 0.866025, 0.5, 0, -0.5, 0.866025, 0, 0, 3)
+
+[node name="SelectedLight" type="DirectionalLight3D" parent="SelectedViewport"]
+transform = Transform3D(0.707107, 0, 0.707107, -0.353553, 0.866025, 0.353553, -0.612372, -0.5, 0.612372, 0, 2, 0)
+
+[node name="SelectedItemNode" type="Node3D" parent="SelectedViewport"]
+
+[node name="ActionHints" type="Label" parent="."]
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -620.0
+offset_top = -60.0
+offset_right = -20.0
+offset_bottom = -20.0
+text = "ZQSD : se déplacer\nShift : courir\nF : ramasser / interagir\nR : utiliser l'objet\nG : jeter l'objet\nA : changer d'objet\nE : sac\nÉchap : pause"
+autowrap_mode = 1
+
+[node name="Hotbar" type="MarginContainer" parent="."]
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -260.0
+offset_top = -90.0
+offset_right = 260.0
+offset_bottom = -20.0
+
+[node name="HotbarContainer" type="HBoxContainer" parent="Hotbar"]
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 0.0
+offset_bottom = 0.0
+separation = 4.0
+
+[node name="Slot1" type="Panel" parent="Hotbar/HotbarContainer"]
+custom_minimum_size = Vector2(52, 52)
+tooltip_text = "Pierre"
+
+[node name="Slot1VBox" type="VBoxContainer" parent="Hotbar/HotbarContainer/Slot1"]
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 0.0
+offset_bottom = 0.0
+separation = 2.0
+
+[node name="Slot1Label" type="Label" parent="Hotbar/HotbarContainer/Slot1/Slot1VBox"]
+text = "Pierre"
+
+[node name="Slot1Count" type="Label" parent="Hotbar/HotbarContainer/Slot1/Slot1VBox"]
+text = "0"
+horizontal_alignment = 1
+
+[node name="Slot2" type="Panel" parent="Hotbar/HotbarContainer"]
+custom_minimum_size = Vector2(52, 52)
+tooltip_text = "Fruit"
+
+[node name="Slot2VBox" type="VBoxContainer" parent="Hotbar/HotbarContainer/Slot2"]
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 0.0
+offset_bottom = 0.0
+separation = 2.0
+
+[node name="Slot2Label" type="Label" parent="Hotbar/HotbarContainer/Slot2/Slot2VBox"]
+text = "Fruit"
+
+[node name="Slot2Count" type="Label" parent="Hotbar/HotbarContainer/Slot2/Slot2VBox"]
+text = "0"
+horizontal_alignment = 1
+
+[node name="Slot3" type="Panel" parent="Hotbar/HotbarContainer"]
+custom_minimum_size = Vector2(52, 52)
+
+[node name="Slot4" type="Panel" parent="Hotbar/HotbarContainer"]
+custom_minimum_size = Vector2(52, 52)
+
+[node name="Slot5" type="Panel" parent="Hotbar/HotbarContainer"]
+custom_minimum_size = Vector2(52, 52)
+
+[node name="InventoryPanel" type="Panel" parent="."]
+visible = false
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -260.0
+offset_top = -180.0
+offset_right = 260.0
+offset_bottom = 180.0
+
+[node name="InventoryVBox" type="VBoxContainer" parent="InventoryPanel"]
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 16.0
+offset_top = 16.0
+offset_right = -16.0
+offset_bottom = -16.0
+separation = 8.0
+
+[node name="InventoryTitle" type="Label" parent="InventoryPanel/InventoryVBox"]
+text = "Sac"
+horizontal_alignment = 1
+
+[node name="InventoryGrid" type="GridContainer" parent="InventoryPanel/InventoryVBox"]
+columns = 4
+
+[node name="InvRockSlot" type="Panel" parent="InventoryPanel/InventoryVBox/InventoryGrid"]
+custom_minimum_size = Vector2(72, 72)
+tooltip_text = "Pierre"
+
+[node name="InvRockVBox" type="VBoxContainer" parent="InventoryPanel/InventoryVBox/InventoryGrid/InvRockSlot"]
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 0.0
+offset_bottom = 0.0
+separation = 2.0
+
+[node name="InvRockViewportContainer" type="SubViewportContainer" parent="InventoryPanel/InventoryVBox/InventoryGrid/InvRockSlot/InvRockVBox"]
+size_flags_vertical = 3
+
+[node name="InvRockViewport" type="SubViewport" parent="InventoryPanel/InventoryVBox/InventoryGrid/InvRockSlot/InvRockVBox/InvRockViewportContainer"]
+size = Vector2i(64, 48)
+transparent_bg = true
+
+[node name="InvRockCamera" type="Camera3D" parent="InventoryPanel/InventoryVBox/InventoryGrid/InvRockSlot/InvRockVBox/InvRockViewportContainer/InvRockViewport"]
+transform = Transform3D(1, 0, 0, 0, 0.866025, 0.5, 0, -0.5, 0.866025, 0, 0, 3)
+
+[node name="InvRockLight" type="DirectionalLight3D" parent="InventoryPanel/InventoryVBox/InventoryGrid/InvRockSlot/InvRockVBox/InvRockViewportContainer/InvRockViewport"]
+transform = Transform3D(0.707107, 0, 0.707107, -0.353553, 0.866025, 0.353553, -0.612372, -0.5, 0.612372, 0, 2, 0)
+
+[node name="InvRockModel" parent="InventoryPanel/InventoryVBox/InventoryGrid/InvRockSlot/InvRockVBox/InvRockViewportContainer/InvRockViewport" instance=ExtResource("2")]
+
+[node name="InvRockLabel" type="Label" parent="InventoryPanel/InventoryVBox/InventoryGrid/InvRockSlot/InvRockVBox"]
+text = "Pierres : 0"
+horizontal_alignment = 1
+
+[node name="InvFruitSlot" type="Panel" parent="InventoryPanel/InventoryVBox/InventoryGrid"]
+custom_minimum_size = Vector2(72, 72)
+tooltip_text = "Fruit"
+
+[node name="InvFruitVBox" type="VBoxContainer" parent="InventoryPanel/InventoryVBox/InventoryGrid/InvFruitSlot"]
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 0.0
+offset_bottom = 0.0
+separation = 2.0
+
+[node name="InvFruitViewportContainer" type="SubViewportContainer" parent="InventoryPanel/InventoryVBox/InventoryGrid/InvFruitSlot/InvFruitVBox"]
+size_flags_vertical = 3
+
+[node name="InvFruitViewport" type="SubViewport" parent="InventoryPanel/InventoryVBox/InventoryGrid/InvFruitSlot/InvFruitVBox/InvFruitViewportContainer"]
+size = Vector2i(64, 48)
+transparent_bg = true
+
+[node name="InvFruitCamera" type="Camera3D" parent="InventoryPanel/InventoryVBox/InventoryGrid/InvFruitSlot/InvFruitVBox/InvFruitViewportContainer/InvFruitViewport"]
+transform = Transform3D(1, 0, 0, 0, 0.866025, 0.5, 0, -0.5, 0.866025, 0, 0, 3)
+
+[node name="InvFruitLight" type="DirectionalLight3D" parent="InventoryPanel/InventoryVBox/InventoryGrid/InvFruitSlot/InvFruitVBox/InvFruitViewportContainer/InvFruitViewport"]
+transform = Transform3D(0.707107, 0, 0.707107, -0.353553, 0.866025, 0.353553, -0.612372, -0.5, 0.612372, 0, 2, 0)
+
+[node name="InvFruitModel" parent="InventoryPanel/InventoryVBox/InventoryGrid/InvFruitSlot/InvFruitVBox/InvFruitViewportContainer/InvFruitViewport" instance=ExtResource("3")]
+
+[node name="InvFruitLabel" type="Label" parent="InventoryPanel/InventoryVBox/InventoryGrid/InvFruitSlot/InvFruitVBox"]
+text = "Fruits : 0"
+horizontal_alignment = 1
+
+[node name="InventoryInfo" type="Label" parent="InventoryPanel/InventoryVBox"]
+text = "(E pour fermer le sac)"

@@ -1,0 +1,98 @@
+[gd_scene load_steps=12 format=3 uid="uid://q04oelvaf60r"]
+
+[ext_resource type="ArrayMesh" uid="uid://ugbtmm5x2i85" path="res://models/Bay_1250.obj" id="1"]
+[ext_resource type="ArrayMesh" uid="uid://b5wjily0fama7" path="res://models/clouds.obj" id="2"]
+[ext_resource type="Script" uid="uid://b3i20jlhquh5p" path="res://scripts/background_rotator.gd" id="3"]
+[ext_resource type="ArrayMesh" uid="uid://bl0euecttlp6x" path="res://models/1405 Plane.obj" id="4_v3a8n"]
+[ext_resource type="PackedScene" uid="uid://b7a0qk5ec2riy" path="res://models/Smoke.glb" id="5_yiotc"]
+[ext_resource type="ArrayMesh" uid="uid://c3p8trt3t8l1g" path="res://models/fire.obj" id="6_h8gkn"]
+
+[sub_resource type="ProceduralSkyMaterial" id="1"]
+sky_top_color = Color(0.16, 0.4, 0.75, 1)
+sky_horizon_color = Color(0.55, 0.8, 0.98, 1)
+ground_bottom_color = Color(0.06, 0.22, 0.39, 1)
+ground_horizon_color = Color(0.2, 0.55, 0.82, 1)
+
+[sub_resource type="Sky" id="2"]
+sky_material = SubResource("1")
+
+[sub_resource type="Environment" id="3"]
+background_mode = 2
+sky = SubResource("2")
+glow_enabled = true
+glow_intensity = 0.7
+fog_enabled = true
+fog_depth_begin = 80.0
+fog_depth_end = 260.0
+
+[sub_resource type="PlaneMesh" id="4"]
+size = Vector2(250, 250)
+
+[sub_resource type="StandardMaterial3D" id="5"]
+albedo_color = Color(0.05, 0.3, 0.55, 1)
+metallic = 0.4
+roughness = 0.08
+clearcoat = 0.6
+clearcoat_roughness = 0.12
+
+[node name="Background3D" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("3")
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(0.99994516, -0.0021414382, 0.010250487, 0, 0.9788674, 0.20449604, -0.010471784, -0.20448482, 0.9788137, 0, 5.3717213, 11)
+fov = 72.4
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.7690393, -0.37322357, 0.51892465, 0, 0.81183267, 0.5838902, -0.6392015, -0.44903457, 0.6243312, 0, 14.238289, 0)
+light_color = Color(1, 0.96, 0.88, 1)
+light_energy = 2.8
+shadow_enabled = true
+
+[node name="Sea" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8576994, -0.6113906, -0.079255104)
+mesh = SubResource("4")
+surface_material_override/0 = SubResource("5")
+
+[node name="ModelRoot" type="Node3D" parent="."]
+script = ExtResource("3")
+
+[node name="IslandModel" type="MeshInstance3D" parent="ModelRoot"]
+transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, 0, 0, 0)
+mesh = ExtResource("1")
+
+[node name="CloudsContainer" type="Node3D" parent="ModelRoot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, 0)
+
+[node name="CloudA" type="MeshInstance3D" parent="ModelRoot/CloudsContainer"]
+transform = Transform3D(1.4071425, 0, -1.4071425, 0, 2.01, 0, 1.4071425, 0, 1.4071425, -6, 0, 4)
+mesh = ExtResource("2")
+
+[node name="CloudB" type="MeshInstance3D" parent="ModelRoot/CloudsContainer"]
+transform = Transform3D(0.6, 0, 0.8, 0, 1, 0, -0.8, 0, 0.6, 5, 0, 6)
+mesh = ExtResource("2")
+
+[node name="CloudC" type="MeshInstance3D" parent="ModelRoot/CloudsContainer"]
+transform = Transform3D(0.9, 0, 0.4, 0, 1, 0, -0.4, 0, 0.9, 3, 0.72926426, -5)
+mesh = ExtResource("2")
+
+[node name="CloudD" type="MeshInstance3D" parent="ModelRoot/CloudsContainer"]
+transform = Transform3D(1.9381759, 0, -2.2898633, 0, 3, 0, 2.2898633, 0, 1.9381759, -4, 2.6620092, -4)
+mesh = ExtResource("2")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="ModelRoot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.5183873, 0)
+skeleton = NodePath("")
+
+[node name="1405Plane" type="MeshInstance3D" parent="ModelRoot"]
+transform = Transform3D(-0.019094905, -0.002243643, -0.005509144, 0, 0.018522814, -0.0075435634, 0.0059484956, -0.007202181, -0.017684568, 0.52472496, 3.8491244, 6.8502383)
+mesh = ExtResource("4_v3a8n")
+
+[node name="Fire" type="MeshInstance3D" parent="ModelRoot"]
+transform = Transform3D(1.2, 0, 0, 0, 1.2, 0, 0, 0, 1.2, 0.7307584, 3.9912395, 6.343578)
+mesh = ExtResource("6_h8gkn")
+skeleton = NodePath("../..")
+
+[node name="Root Scene" parent="ModelRoot" instance=ExtResource("5_yiotc")]
+transform = Transform3D(0.7, 0, 0, 0, 0.7, 0, 0, 0, 0.7, 0.75468016, 4.291089, 6.311778)

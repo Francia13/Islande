@@ -1,0 +1,9 @@
+[gd_scene load_steps=2 format=3 uid="uid://cs3254qdrl4b4"]
+
+[ext_resource type="ArrayMesh" uid="uid://btymh7jyw84cp" path="res://assets/Fire/model.obj" id="1_3rex3"]
+
+[node name="FireScene" type="Node3D"]
+
+[node name="Model" type="MeshInstance3D" parent="."]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 0, 0, 0)
+mesh = ExtResource("1_3rex3")

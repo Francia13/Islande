@@ -1,0 +1,50 @@
+[gd_scene load_steps=9 format=3 uid="uid://b4o2rxilw0g1x"]
+
+[ext_resource type="Script" uid="uid://bu4kg50afmapv" path="res://scripts/world_generator.gd" id="1"]
+[ext_resource type="PackedScene" uid="uid://d4eeb807s06bq" path="res://scenes/fx/smoke_crash.tscn" id="2_1fp7r"]
+[ext_resource type="PackedScene" uid="uid://cs3254qdrl4b4" path="res://scenes/fx/fire_scene.tscn" id="3_6m72w"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_1fp7r"]
+sky_top_color = Color(0.16, 0.4, 0.75, 1)
+sky_horizon_color = Color(0.55, 0.8, 0.98, 1)
+ground_bottom_color = Color(0.06, 0.22, 0.39, 1)
+ground_horizon_color = Color(0.2, 0.55, 0.82, 1)
+sun_angle_min = 0.0
+sun_angle_max = 1.2
+sun_curve = 1.5
+sun_energy = 0.7
+[sub_resource type="Sky" id="Sky_6m72w"]
+sky_material = SubResource("ProceduralSkyMaterial_1fp7r")
+
+[sub_resource type="Environment" id="Environment_1fp7r"]
+background_mode = 2
+sky = SubResource("Sky_6m72w")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1fp7r"]
+albedo_color = Color(0, 0.6666667, 0.85490197, 1)
+metallic = 0.1
+roughness = 0.1
+ao_enabled = true
+ao_light_affect = 0.06
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_1fp7r"]
+size = Vector2(3000, 3000)
+
+[node name="World" type="Node3D"]
+script = ExtResource("1")
+smoke_scene = ExtResource("2_1fp7r")
+fire_scene = ExtResource("3_6m72w")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_1fp7r")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-0.19936791, -0.4524789, 0.86920387, 0, 0.8870108, 0.4617486, -0.97992474, 0.092057854, -0.1768415, 0, 0, 0)
+light_color = Color(0.9606729, 0.8590036, 0.62056184, 1)
+light_energy = 0.8
+shadow_enabled = true
+
+[node name="Sea" type="MeshInstance3D" parent="."]
+material_override = SubResource("StandardMaterial3D_1fp7r")
+custom_aabb = AABB(0, -3, 0, 0, 0, 0)
+mesh = SubResource("PlaneMesh_1fp7r")

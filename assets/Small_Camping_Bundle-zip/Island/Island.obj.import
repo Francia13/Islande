@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://blh16jf2e7u45"
+path="res://.godot/imported/Island.obj-7723a7b49d471a267682332f864c8a71.mesh"
+
+[deps]
+
+files=["res://.godot/imported/Island.obj-7723a7b49d471a267682332f864c8a71.mesh"]
+
+source_file="res://assets/Small_Camping_Bundle-zip/Island/Island.obj"
+dest_files=["res://.godot/imported/Island.obj-7723a7b49d471a267682332f864c8a71.mesh", "res://.godot/imported/Island.obj-7723a7b49d471a267682332f864c8a71.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

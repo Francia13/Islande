@@ -1,0 +1,5 @@
+[gd_scene load_steps=2 format=3 uid="uid://d4eeb807s06bq"]
+
+[ext_resource type="PackedScene" uid="uid://dfj827ydp776g" path="res://assets/Smoke/Smoke/Smoke.glb" id="1_xb3vq"]
+
+[node name="Root Scene" instance=ExtResource("1_xb3vq")]

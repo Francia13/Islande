@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://ugbtmm5x2i85"
+path="res://.godot/imported/Bay_1250.obj-f6fba0ef24adb48c9cafcaa1aeef2516.mesh"
+
+[deps]
+
+files=["res://.godot/imported/Bay_1250.obj-f6fba0ef24adb48c9cafcaa1aeef2516.mesh"]
+
+source_file="res://models/Bay_1250.obj"
+dest_files=["res://.godot/imported/Bay_1250.obj-f6fba0ef24adb48c9cafcaa1aeef2516.mesh", "res://.godot/imported/Bay_1250.obj-f6fba0ef24adb48c9cafcaa1aeef2516.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false
